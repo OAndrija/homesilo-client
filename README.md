@@ -1,17 +1,43 @@
 # HomeSilo web app
 
+[![CI](https://github.com/OAndrija/homesilo-client/actions/workflows/ci.yml/badge.svg)](https://github.com/OAndrija/homesilo-client/actions/workflows/ci.yml)
+![Angular 22](https://img.shields.io/badge/Angular-22-DD0031)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6)
+[![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue)](LICENSE)
+
 The browser side of [HomeSilo](https://github.com/OAndrija/homesilo-server), a
 file storage service you run at home. To install HomeSilo, follow the
 [install guide](https://github.com/OAndrija/homesilo-server/blob/main/docs/install.md)
 in the server repository. It uses the published images, so you don't need
 anything from this repository.
 
-This is the place for working on the interface itself. It's an Angular 22 app
-built from standalone components and signals, with no zone.js, strict
-TypeScript and lazy-loaded pages. In production, nginx serves it and passes
-`/api` through to the server.
+![HomeSilo: dashboard, a photo folder in grid view and the preview](docs/images/demo.gif)
+
+| Grid view | Preview | Dark mode |
+|---|---|---|
+| ![A photo folder in grid view](docs/images/files-grid.png) | ![Image preview](docs/images/preview.png) | ![The same folder in dark mode](docs/images/files-grid-dark.png) |
+
+## What's in it
+
+- A dashboard with storage by file type, recent and starred files, and tiles
+  you can drag, resize and rearrange
+- List and grid views, sorting, search, and Ctrl/Shift multi-select with
+  actions for the whole selection
+- Drag-and-drop uploads with a progress panel; files over 32 MB are uploaded in
+  pieces and can be resumed
+- A preview for images, video, audio, PDFs and text, with arrow keys to move
+  between files
+- Light and dark themes that follow the system until you pick one, saved to
+  your account
+- Admin pages for users, invite links, server settings and the activity log
+
+**Built with** Angular 22 (standalone components, signals, no zone.js, lazy-loaded
+routes), strict TypeScript, RxJS, Vitest (169 unit tests), Prettier and nginx.
 
 ## Working on it
+
+This is the place for working on the interface itself. In production, nginx
+serves the app and passes `/api` through to the server.
 
 You need Node 22 and a server on `localhost:8080`. The quickest way to get one
 is `./mvnw spring-boot:test-run` in `homesilo-server`, which brings its own
